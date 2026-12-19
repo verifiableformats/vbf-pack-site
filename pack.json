@@ -1,0 +1,12 @@
+{
+  "id": "site",
+  "version": "0.1.0",
+  "layer": "interface",
+  "says": "Sites: apps whose screens are published as static pages, each at its own address, for anyone and for search engines.",
+  "depends": {
+    "core": "0.1.0",
+    "app": "0.1.0"
+  },
+  "kinds": {},
+  "phases": ["references"]
+}

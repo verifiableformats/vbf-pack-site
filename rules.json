@@ -1,0 +1,47 @@
+[
+  {
+    "id": "site.path",
+    "strength": "craft",
+    "target": "app:Screen",
+    "phase": "references",
+    "check": "has(self.path)",
+    "says": "The screen has no address, so it cannot be a page.",
+    "origin": "VBF 0: every page of a site is published at its own address."
+  },
+  {
+    "id": "site.home",
+    "strength": "craft",
+    "target": "app:Screen",
+    "phase": "references",
+    "check": "!(has(self.start) && self.start) || (has(self.path) && self.path == '/')",
+    "says": "The screen that opens first is not at the address /.",
+    "origin": "VBF 0: the screen that opens first is the site's home page."
+  },
+  {
+    "id": "site.static",
+    "strength": "craft",
+    "target": "/parts/*",
+    "phase": "references",
+    "check": "self.kind in ['app:Screen', 'app:Design', 'app:Text', 'app:Image', 'app:Row', 'app:Column', 'app:Card', 'app:Button', 'app:Divider', 'app:Icon', 'app:Video', 'app:Audio']",
+    "says": "The part takes input or shows records, which a static page cannot do.",
+    "origin": "VBF 0: a site's pages are written once, at publish time, and run no script."
+  },
+  {
+    "id": "site.data",
+    "strength": "craft",
+    "target": "",
+    "phase": "references",
+    "check": "!has(root.data) && !has(root.records) && !has(root.roles) && !has(root.needs) && root.parts.all(p, p.kind != 'app:Screen' || !has(p.state))",
+    "says": "The file keeps data, roles, blocks or the state of a screen, which a static site cannot.",
+    "origin": "VBF 0: a site is the same for everyone and keeps nothing between visits."
+  },
+  {
+    "id": "site.link",
+    "strength": "craft",
+    "target": "core:Action",
+    "phase": "references",
+    "check": "(has(self.go) && !has(self.with)) || has(self.open)",
+    "says": "The action does more than go to another page or open an address.",
+    "origin": "VBF 0: on a static page, a button is a link."
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "description": "Examples of the site pack. Each file in pass/ has no problem; each file in fail/ has exactly the problems listed.",
+  "cases": [
+    { "file": "pass/smallest.vbf.json", "valid": true, "note": "One page at the address /." },
+    {
+      "file": "pass/roastery.vbf.json",
+      "valid": true,
+      "note": "A home page, an about page and a page for missing addresses, with a design, a font, an effect as the card scrolls into view, a computed price, a part hidden by an expression, an icon drawn as a path, links between pages and a link out."
+    },
+    {
+      "file": "fail/screen-no-path.vbf.json",
+      "valid": false,
+      "problems": ["site.path"],
+      "note": "A second page without an address."
+    },
+    {
+      "file": "fail/home-not-root.vbf.json",
+      "valid": false,
+      "problems": ["site.home"],
+      "note": "The first page is at /home instead of /."
+    },
+    {
+      "file": "fail/tabs.vbf.json",
+      "valid": false,
+      "problems": ["site.static"],
+      "note": "Tabs, which a person switches, on a page that runs no script."
+    },
+    {
+      "file": "fail/roles.vbf.json",
+      "valid": false,
+      "problems": ["site.data"],
+      "note": "A role that signs in, on a site that is the same for everyone."
+    },
+    {
+      "file": "fail/screen-state.vbf.json",
+      "valid": false,
+      "problems": ["site.data"],
+      "note": "A page that keeps a value while it is open."
+    },
+    {
+      "file": "fail/button-back.vbf.json",
+      "valid": false,
+      "problems": ["site.link"],
+      "note": "A button that goes back instead of linking to a page."
+    }
+  ]
+}

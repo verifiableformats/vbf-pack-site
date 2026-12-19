@@ -1,0 +1,28 @@
+{
+  "$schema": "vbf/0",
+  "name": "Hello",
+  "uses": ["app@0.1.0", "site@0.1.0"],
+  "parts": [
+    {
+      "id": "home",
+      "kind": "app:Screen",
+      "title": "Hello",
+      "path": "/",
+      "start": true,
+      "children": ["hello", "back"]
+    },
+    {
+      "id": "hello",
+      "kind": "app:Text",
+      "text": "Hello, world."
+    },
+    {
+      "id": "back",
+      "kind": "app:Button",
+      "label": "Back",
+      "on": {
+        "back": true
+      }
+    }
+  ]
+}
